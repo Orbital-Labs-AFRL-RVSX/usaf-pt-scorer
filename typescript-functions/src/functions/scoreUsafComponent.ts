@@ -1,19 +1,33 @@
 import { Double } from "@osdk/functions";
+import { UsafPtScorer } from "../UsafPtScorer.js";
 
 export interface UsafComponentResult {
   component: string;
   points: Double;
   maxPoints: Double;
   minimumMet: boolean;
+  minimumBound: Double;
+  unit: string;
 }
 
 export default function scoreUsafComponent(
-  _sex: string,
-  _ageGroup: string,
-  _component: string,
-  _value: Double,
+  sex: string,
+  ageOrAgeGroup: string,
+  component: string,
+  value: Double,
 ): UsafComponentResult {
-  throw new Error(
-    "USAF PFRA scoring is not available yet: verified scoring tables have not been added.",
+  const result = UsafPtScorer.scoreComponent(
+    sex,
+    UsafPtScorer.ageGroupFrom(ageOrAgeGroup),
+    component,
+    value,
   );
+  return {
+    component: result.component,
+    points: result.points,
+    maxPoints: result.maxPoints,
+    minimumMet: result.minimumMet,
+    minimumBound: result.minimumBound,
+    unit: result.unit,
+  };
 }

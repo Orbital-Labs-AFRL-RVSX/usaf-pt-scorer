@@ -1,7 +1,7 @@
 {
   "name": "@skorm11x/usaf-pt-scorer",
-  "version": "0.1.0",
-  "description": "TypeScript scoring utilities for the United States Air Force Physical Fitness Readiness Assessment",
+  "version": "1.0.0",
+  "description": "United States Air Force PFRA scoring utilities — also ships as drop-in Palantir Foundry functions",
   "keywords": [
     "usaf",
     "air-force",
@@ -22,13 +22,13 @@
   "homepage": "https://github.com/skorm11x/usaf-pt-scorer#readme",
   "type": "module",
   "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
+  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": {
         "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
+        "default": "./dist/index.mjs"
       },
       "require": {
         "types": "./dist/index.d.cts",
@@ -54,6 +54,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "regen": "node scripts/extract-usaf-scoring.mjs",
     "prepack": "npm run typecheck && npm test && npm run build",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
