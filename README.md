@@ -1,6 +1,8 @@
 # USAF PT Scorer
 
 [![npm version](https://img.shields.io/npm/v/@skorm11x/usaf-pt-scorer)](https://www.npmjs.com/package/@skorm11x/usaf-pt-scorer)
+[![CI](https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer/actions/workflows/ci.yml)
+[![scoring tables verified](https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer/actions/workflows/scoring-verification.yml/badge.svg?branch=main)](https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer/actions/workflows/scoring-verification.yml)
 [![license](https://img.shields.io/npm/l/@skorm11x/usaf-pt-scorer)](./LICENSE)
 
 Zero-dependency TypeScript utilities for the United States Air Force Physical
@@ -112,11 +114,15 @@ authorities for operational scoring.
 ## Development
 
 ```bash
-npm install
-npm run typecheck
-npm test
-npm run build
+npm ci
+npm run check
+npm run test:scoring
 ```
+
+The dedicated scoring verification exercises all **3,096 event thresholds**
+across 126 sex/age/component tables, every component-minimum boundary, and all
+12 waist-to-height tiers. The generated source records the SHA-256 of the exact
+official PDF accepted by the extractor.
 
 To regenerate the table from the exact official PDF revision:
 
@@ -124,6 +130,15 @@ To regenerate the table from the exact official PDF revision:
 npm run regen -- /path/to/Tab-2-PFRA-Scoring-Charts.pdf \
   > typescript-functions/src/usaf-scoring-tables.generated.ts
 ```
+
+Feature pull requests target the protected `dev` branch. A checked `dev` to
+`main` merge starts Release Please, which opens a reviewable version/changelog
+PR. Use a Conventional Commit PR title (`fix:`, `feat:`, or `feat!:`) to select
+the semantic-version bump. Merging the release PR creates a GitHub release and
+publishes that exact tag to npm with provenance through trusted publishing.
+
+Repository maintainers can follow the one-time setup and required-check list in
+[`.github/BRANCH_PROTECTION.md`](.github/BRANCH_PROTECTION.md).
 
 ## License
 
