@@ -1,5 +1,8 @@
 /** USAF PFRA scoring using the AFPC charts corrected 17 March 2026. */
-import { USAF_SCORING_TABLES } from "./usaf-scoring-tables.generated.js";
+import {
+  USAF_SCORING_SOURCE_SHA256,
+  USAF_SCORING_TABLES,
+} from "./usaf-scoring-tables.generated.js";
 import {
   AGE_GROUPS, CARDIO_COMPONENTS, CORE_COMPONENTS, STRENGTH_COMPONENTS,
   type AgeGroup, type CardioComponent, type ComponentTable, type CoreComponent,
@@ -7,7 +10,7 @@ import {
 } from "./usafPtTypes.js";
 
 export const SCORING_TABLE_VERSION = "AFPC standard PFRA scoring charts, corrected 17 March 2026";
-export const SCORING_SOURCE_SHA256 = "24052f9a00b6b6ae944d22d9fc11654f9bb9005fd248ac4f72e3909115a593a1";
+export const SCORING_SOURCE_SHA256 = USAF_SCORING_SOURCE_SHA256;
 export const PASSING_COMPOSITE = 75;
 export const EXCELLENT_COMPOSITE = 90;
 export const COMPOSITE_MAX = 100;

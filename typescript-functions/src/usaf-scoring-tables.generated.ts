@@ -3,6 +3,8 @@
 // Rows start with points, then male/female standards for each age group in order.
 // Run and plank values are in seconds. Waist-to-height values use hundredths and apply to every group.
 
+export const USAF_SCORING_SOURCE_SHA256 = '24052f9a00b6b6ae944d22d9fc11654f9bb9005fd248ac4f72e3909115a593a1'
+
 export const USAF_SCORING_TABLES = {
   waist: [
     [20, 49],

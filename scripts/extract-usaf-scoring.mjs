@@ -15,6 +15,8 @@ const output = [
   '// Rows start with points, then male/female standards for each age group in order.',
   '// Run and plank values are in seconds. Waist-to-height values use hundredths and apply to every group.',
   '',
+  `export const USAF_SCORING_SOURCE_SHA256 = '${sha256}'`,
+  '',
   'export const USAF_SCORING_TABLES = {',
 ]
 

@@ -1,0 +1,80 @@
+name: Release candidate
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to republish (for example, v1.1.0)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-candidate
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Prepare version PR or GitHub release
+    if: github.event_name == 'push' || inputs.tag == ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release-created: ${{ steps.release.outputs.release_created }}
+      tag-name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: Create or update the release candidate
+        id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    name: Publish verified package
+    needs: release-please
+    if: >-
+      always() &&
+      ((needs.release-please.result == 'success' && needs.release-please.outputs.release-created == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.tag != ''))
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || needs.release-please.outputs.tag-name }}
+
+      - name: Set up Node.js for npm trusted publishing
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify release contents
+        run: npm run check
+
+      - name: Verify tag matches package version
+        env:
+          RELEASE_TAG: ${{ inputs.tag || needs.release-please.outputs.tag-name }}
+        run: test "$RELEASE_TAG" = "v$(node --print "require('./package.json').version")"
+
+      - name: Preview package contents
+        run: npm pack --dry-run
+
+      - name: Publish with provenance
+        run: npm publish --access public --provenance

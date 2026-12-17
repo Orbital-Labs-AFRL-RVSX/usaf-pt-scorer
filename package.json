@@ -16,10 +16,10 @@
   "author": "Chris Kosik",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/skorm11x/usaf-pt-scorer.git"
+    "url": "git+https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer.git"
   },
-  "bugs": "https://github.com/skorm11x/usaf-pt-scorer/issues",
-  "homepage": "https://github.com/skorm11x/usaf-pt-scorer#readme",
+  "bugs": "https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer/issues",
+  "homepage": "https://github.com/Orbital-Labs-AFRL-RVSX/usaf-pt-scorer#readme",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -55,6 +55,8 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:scoring": "vitest run test/scoring-tables.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
     "regen": "node scripts/extract-usaf-scoring.mjs",
     "prepack": "npm run typecheck && npm test && npm run build",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
