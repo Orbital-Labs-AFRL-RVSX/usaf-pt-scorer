@@ -1,6 +1,6 @@
 {
   "name": "@skorm11x/usaf-pt-scorer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "United States Air Force PFRA scoring utilities — also ships as drop-in Palantir Foundry functions",
   "keywords": [
     "usaf",
